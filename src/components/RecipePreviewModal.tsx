@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { X, Clock, ShieldCheck, ArrowUpRight, Check } from 'lucide-react';
 import { CHECKOUT_URL, type CategoryCard } from '../data/ebookData';
+import { trackInitiateCheckout } from '../utils/metaPixel';
 
 interface RecipePreviewModalProps {
   category: CategoryCard | null;
@@ -114,6 +115,7 @@ export const RecipePreviewModal: React.FC<RecipePreviewModalProps> = ({
             href={CHECKOUT_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={trackInitiateCheckout}
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-tertiary px-6 py-3 text-xs font-semibold tracking-[0.12em] text-on-tertiary shadow-md shadow-tertiary/20 transition-transform duration-150 hover:scale-[1.02] active:scale-95 whitespace-nowrap shrink-0"
           >
             <span>ACESSAR AS 50 RECEITAS</span>
